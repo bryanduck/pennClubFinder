@@ -33,7 +33,8 @@ src/
     QuizStep.jsx
     ClubCard.jsx
     SwipeDeck.jsx
-    MatchToast.jsx
+    ClubBadge.jsx
+    GroupTabs.jsx
   pages/
     QuizPage.jsx         route /
     SwipePage.jsx        route /swipe
@@ -50,14 +51,18 @@ src/
 
 `src/data/groups.js` defines the browse groups and `assignGroup`, which puts every club in exactly one group (hard rules first, then weighted tag overlap).
 
-Quiz answers: `{ size: "small" | "mid" | "big", vibe: "social" | "career" | "creative" | "service" | "culture", apply: "yes" | "no" }`. Penn Clubs has no hours data, so size replaced the demo's hours question.
+Quiz answers (7 questions, `src/data/questions.js`): `{ school: "college" | "wharton" | "engineering" | "nursing", interests: [group ids, 1–3], vibe: "social" | "career" | "creative" | "service" | "culture", size: "small" | "mid" | "big", apply: "open" | "apply" | "any", timing: "now" | "spring" | "fall" | "any", popularity: "popular" | "hidden" | "either" }`. Saved answers missing any of these are ignored, so the quiz shows again.
 
 ## Matching logic
 
-Score out of 99, floor of 41 (`src/lib/match.js`):
-- Vibe: Penn Clubs tags map to vibes via a lookup table. +50 if the chosen vibe is the club's strongest vibe, +38 if any tag matches it, otherwise +12
-- Size: bucket club size (1-20 small, 21-100 mid, 101+ big). Same bucket +30, one apart +16, two apart +4
-- Application: +19 if the club is open, or if the student is willing to apply; otherwise +0
+`src/lib/match.js` awards points per answer (120 max) and scales the total to a 41–99% match:
+- Interests (35): club is in a chosen group 35; its tags overlap a chosen group 18
+- Vibe (25): chosen vibe is the club's strongest vibe 25; any tag matches 18; else 5
+- Size (15): same bucket 15, one apart 8, two apart 2 (1-20 small, 21-100 mid, 101+ big)
+- Selectiveness (15): club's membership type is allowed by the answer 15, else 0 (open = Open Membership only; apply = also Application Required; any = everything)
+- Timing (10): "now" needs `acceptingMembers` or an Open cycle; spring/fall need that season, Both or Open; Unknown cycle 5
+- School (10): Wharton boosts Wharton, business and consulting clubs; Engineering boosts tech; Nursing boosts health; The College gives everyone 7
+- Popularity (10): scaled by the club's `favoriteCount` percentile (or its inverse for hidden gems); "either" gives 5
 
 Sort by score, then clubs accepting members, then `favoriteCount`.
 
@@ -85,7 +90,7 @@ Done when: answering all three questions lands on `/swipe` and a refresh keeps t
 - `SwipeDeck` shows the top card plus the next card scaled behind it
 - `ClubCard` shows initials on a colored header, match percentage, name, description, hours, an "Application required" or "Open to all" badge, and tag chips
 - Swipe with pointer drag (threshold 100px, card rotates with drag, JOIN/PASS stamps fade in), with ✕ and ♥ buttons, and with left/right arrow keys
-- Right swipe adds the club to matches, saves, and shows `MatchToast` ("It's a match!") for about 650ms
+- Right swipe adds the club to matches and saves. No "It's a match" pop-up (removed on request)
 - Show "N clubs left · M matched" under the buttons
 - When the deck is empty, navigate to `/matches`
 - Respect `prefers-reduced-motion`

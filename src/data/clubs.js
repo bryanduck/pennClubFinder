@@ -47,6 +47,12 @@ export const CLUBS = raw.map((c) => {
   return club
 })
 
+// Popularity percentile (0 = least bookmarked, 1 = most) on Penn Clubs.
+const byFavorites = [...CLUBS].sort((a, b) => a.favoriteCount - b.favoriteCount)
+byFavorites.forEach((c, i) => {
+  c.popularity = i / (byFavorites.length - 1)
+})
+
 const BY_ID = new Map(CLUBS.map((c) => [c.id, c]))
 
 export function getClub(id) {

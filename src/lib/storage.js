@@ -1,5 +1,7 @@
 // localStorage helpers. Every call is wrapped so the app still works
 // when storage is unavailable (private mode, blocked cookies, etc).
+import { isComplete } from '../data/questions.js'
+
 const ANSWERS_KEY = 'clubswipe:answers'
 const MATCHES_KEY = 'clubswipe:matches'
 const SEEN_KEY = 'clubswipe:seen'
@@ -29,11 +31,11 @@ function remove(key) {
   }
 }
 
-// Answers: { size, vibe, apply } or null.
+// Answers: { school, interests, vibe, size, apply, timing, popularity } or null.
 export function loadAnswers() {
   const answers = read(ANSWERS_KEY, null)
-  // Answers from the old hours-based quiz don't fit the current one.
-  return answers && answers.size && answers.vibe && answers.apply ? answers : null
+  // Answers from older, shorter quizzes don't fit the current one.
+  return isComplete(answers) ? answers : null
 }
 
 export function saveAnswers(answers) {

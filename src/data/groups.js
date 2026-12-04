@@ -32,7 +32,7 @@ const HARD_RULES = [
 ]
 
 // Checked in this order; on a tie the earlier group wins.
-const GROUP_TAGS = [
+export const GROUP_TAGS = [
   ['cultural', ['Cultural', 'LGBTQ+', 'First Generation Low Income (FGLI)']],
   ['tech', ['Technology', 'Programming', 'Engineering']],
   ['health', ['Medicine', 'Health']],

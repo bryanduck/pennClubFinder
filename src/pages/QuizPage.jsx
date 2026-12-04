@@ -10,10 +10,14 @@ export default function QuizPage({ hasAnswers, onComplete }) {
   const [draft, setDraft] = useState({})
   const question = QUESTIONS[step]
 
+  function back() {
+    setStep(step - 1)
+  }
+
   function choose(value) {
     const next = { ...draft, [question.key]: value }
+    setDraft(next)
     if (step + 1 < QUESTIONS.length) {
-      setDraft(next)
       setStep(step + 1)
     } else {
       onComplete(next)
@@ -33,7 +37,9 @@ export default function QuizPage({ hasAnswers, onComplete }) {
         question={question}
         index={step}
         total={QUESTIONS.length}
+        value={draft[question.key]}
         onChoose={choose}
+        onBack={back}
       />
     </>
   )
