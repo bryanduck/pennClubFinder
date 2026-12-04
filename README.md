@@ -1,1 +1,1 @@
-# pennClubFinder
+# ClubSwipe
