@@ -1,0 +1,14 @@
+.swipe-page__count {
+  color: #fff;
+  text-align: center;
+  margin: 14px 0 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.swipe-page__note {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  text-align: center;
+  margin: 6px 0 0;
+}

@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Routes, Route } from 'react-router'
 import QuizPage from './pages/QuizPage.jsx'
 import SwipePage from './pages/SwipePage.jsx'
 import MatchesPage from './pages/MatchesPage.jsx'
 import ClubPage from './pages/ClubPage.jsx'
+import MatchToast from './components/MatchToast.jsx'
 import {
   loadAnswers,
   saveAnswers,
@@ -17,6 +18,16 @@ export default function App() {
   const [answers, setAnswers] = useState(loadAnswers)
   const [matches, setMatches] = useState(loadMatches)
   const [seen, setSeen] = useState(loadSeen)
+  const [toast, setToast] = useState(false)
+  const toastTimer = useRef(null)
+
+  useEffect(() => () => clearTimeout(toastTimer.current), [])
+
+  function showToast() {
+    clearTimeout(toastTimer.current)
+    setToast(true)
+    toastTimer.current = setTimeout(() => setToast(false), 650)
+  }
 
   function updateMatches(ids) {
     setMatches(ids)
@@ -40,6 +51,7 @@ export default function App() {
     updateSeen([...seen, club.id])
     if (dir > 0 && !matches.includes(club.id)) {
       updateMatches([...matches, club.id])
+      showToast()
     }
   }
 
@@ -75,6 +87,7 @@ export default function App() {
           element={<ClubPage answers={answers} matches={matches} onToggleMatch={toggleMatch} />}
         />
       </Routes>
+      <MatchToast show={toast} />
     </main>
   )
 }

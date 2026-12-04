@@ -1,0 +1,102 @@
+.club-card {
+  background: var(--card);
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.club-card__hero {
+  height: 200px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: #fff;
+}
+
+.club-card__mono {
+  font-family: var(--font-head);
+  font-size: 72px;
+  letter-spacing: -2px;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+.club-card__pct {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.club-card__stamp {
+  position: absolute;
+  top: 22px;
+  font-family: var(--font-head);
+  font-size: 28px;
+  padding: 4px 12px;
+  border: 4px solid;
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.club-card__stamp--yes {
+  left: 18px;
+  color: #21d07a;
+  transform: rotate(-12deg);
+}
+
+.club-card__stamp--no {
+  right: 18px;
+  color: #fff;
+  transform: rotate(12deg);
+}
+
+.club-card__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.club-card__body h2 {
+  font-size: 25px;
+}
+
+.club-card__desc {
+  margin: 0;
+  color: var(--soft);
+}
+
+.club-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.club-card__fact {
+  background: var(--chip);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.club-card__fact--app {
+  background: #ffe3e3;
+  color: #990000;
+}
+
+.club-card__fact--open {
+  background: #dcf7e8;
+  color: #0c6b3b;
+}
