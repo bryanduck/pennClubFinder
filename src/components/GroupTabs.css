@@ -44,6 +44,11 @@
 }
 
 .group-tabs__count {
+  /* Fixed width + same-width digits, so counts changing as you swipe
+     never resize the tab and shift the row. Fits up to 3 digits. */
   font-size: 12px;
   opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+  text-align: left;
 }
