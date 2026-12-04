@@ -2,6 +2,7 @@
 // when storage is unavailable (private mode, blocked cookies, etc).
 const ANSWERS_KEY = 'clubswipe:answers'
 const MATCHES_KEY = 'clubswipe:matches'
+const SEEN_KEY = 'clubswipe:seen'
 
 function read(key, fallback) {
   try {
@@ -48,7 +49,19 @@ export function saveMatches(ids) {
   write(MATCHES_KEY, ids)
 }
 
+// Seen: array of club ids already swiped (either direction), so the
+// deck picks up where it left off after a refresh.
+export function loadSeen() {
+  const seen = read(SEEN_KEY, [])
+  return Array.isArray(seen) ? seen : []
+}
+
+export function saveSeen(ids) {
+  write(SEEN_KEY, ids)
+}
+
 export function resetAll() {
   remove(ANSWERS_KEY)
   remove(MATCHES_KEY)
+  remove(SEEN_KEY)
 }
