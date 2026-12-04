@@ -4,6 +4,7 @@ import ClubBadge from '../components/ClubBadge.jsx'
 import GroupTabs from '../components/GroupTabs.jsx'
 import { CLUBS } from '../data/clubs.js'
 import { getGroup, GROUPS } from '../data/groups.js'
+import { matchesQuery } from '../lib/search.js'
 import './BrowsePage.css'
 
 const COUNTS = { all: CLUBS.length }
@@ -16,15 +17,7 @@ export default function BrowsePage({ matches }) {
   const group = getGroup(params.get('group'))
   const [query, setQuery] = useState('')
 
-  const q = query.trim().toLowerCase()
-  const list = BY_NAME.filter(
-    (c) =>
-      (!group || c.group === group.id) &&
-      (!q ||
-        c.name.toLowerCase().includes(q) ||
-        c.description.toLowerCase().includes(q) ||
-        c.tags.some((t) => t.toLowerCase().includes(q))),
-  )
+  const list = BY_NAME.filter((c) => (!group || c.group === group.id) && matchesQuery(c, query))
 
   return (
     <div className="browse">

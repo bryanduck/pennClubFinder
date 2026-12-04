@@ -42,6 +42,7 @@ export default function SwipeDeck({ cards, onSwipe }) {
 
   useEffect(() => {
     function onKey(e) {
+      if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return
       if (e.key === 'ArrowRight') fling(1)
       else if (e.key === 'ArrowLeft') fling(-1)
     }
