@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClubCrush demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful campus dating app, confident not silly
+   IDEA: a phone-sized dating app, but every profile is a club
+   PICTURE: the live card stack itself
+   COLOUR+TYPE: Penn red dominant, Penn navy support, pink accent; Archivo Black + DM Sans
+   LAYOUT: red band, app column 440px centered, stacks naturally on phones */
+:root{color-scheme:light dark;--red:#990000;--navy:#011F5B;--pink:#ff5c8a;--bg:light-dark(#990000,#2a0606);--card:light-dark(#fff,#16182a);--ink:light-dark(#141414,#f3f1ee);--soft:light-dark(#6a6a72,#a7a9bb);--line:light-dark(#ece7e2,#2a2d44);--chip:light-dark(#f4efe9,#22253b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;max-width:440px;margin:0 auto;padding:18px 16px 8px;color:#fff}
+.logo{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spacing:-.5px}
+.logo b{color:var(--pink);font-weight:400}
+.restart{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+.app{max-width:440px;margin:0 auto;padding:8px 16px 32px}
+.panel{background:var(--card);border-radius:28px;padding:28px 22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.note{color:rgba(255,255,255,.75);font-size:13px;text-align:center;margin:14px 0 0}
+</style>
+<header class="top">
+  <div class="logo">Club<b>Crush</b></div>
+  <button class="restart" id="restart" hidden>Start over</button>
+</header>
+
+<style>
+.step{font-size:13px;color:var(--soft);font-weight:700;margin-bottom:10px}
+.q{font-size:30px;margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--chip);color:var(--ink);border-radius:16px;padding:16px 18px;min-height:56px;border:2px solid transparent;transition:transform .15s,border-color .15s}
+.opt:hover{border-color:var(--pink);transform:translateY(-2px)}
+.opt strong{display:block;font-size:17px}
+.opt span{color:var(--soft);font-size:14px}
+.dots{display:flex;gap:6px;margin-top:22px}
+.dots i{height:6px;flex:1;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--red)}
+</style>
+<main class="app" id="app"></main>
+<p class="note" id="note">Demo with sample clubs (except Penn Spark). Swipe, drag, use the buttons, or press the left and right arrow keys.</p>
+
+<style>
+.deck{position:relative;height:min(520px,70vh)}
+.cardx{position:absolute;inset:0;background:var(--card);border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.28);overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;will-change:transform}
+.cardx.back{transform:scale(.95) translateY(14px);filter:brightness(.92)}
+.hero{height:44%;display:grid;place-items:center;position:relative;color:#fff}
+.mono{font-family:"Archivo Black",sans-serif;font-size:72px;letter-spacing:-2px;text-shadow:0 6px 0 rgba(0,0,0,.18)}
+.pct{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.28);border-radius:999px;padding:5px 11px;font-weight:700;font-size:14px}
+.stamp{position:absolute;top:22px;font-family:"Archivo Black",sans-serif;font-size:28px;padding:4px 12px;border:4px solid;border-radius:10px;opacity:0}
+.stamp.yes{left:18px;color:#21d07a;transform:rotate(-12deg)}
+.stamp.no{right:18px;color:#fff;transform:rotate(12deg)}
+.body{padding:18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{font-size:25px}
+.desc{margin:0;color:var(--soft)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.fact{background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.fact.app{background:#ffe3e3;color:#990000}
+.fact.open{background:#dcf7e8;color:#0c6b3b}
+.actions{display:flex;justify-content:center;gap:22px;margin-top:20px}
+.act{width:68px;height:68px;border-radius:50%;background:var(--card);box-shadow:0 10px 24px rgba(0,0,0,.25);font-family:"Archivo Black",sans-serif;font-size:26px;transition:transform .12s}
+.act:active{transform:scale(.92)}
+.act.no{color:var(--soft)}.act.yes{color:var(--pink)}
+.count{color:#fff;text-align:center;margin-top:14px;font-size:14px;opacity:.85}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);background:var(--pink);color:#fff;font-family:"Archivo Black",sans-serif;font-size:34px;padding:16px 26px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style>
+<div class="toast" id="toast">It's a match!</div>
+
+<style>
+.res h1{font-size:34px;margin-bottom:6px}
+.list{display:grid;gap:10px;margin-top:18px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--chip);border-radius:16px;padding:10px 14px 10px 10px}
+.badge{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:"Archivo Black",sans-serif;font-size:20px}
+.row b{display:block;line-height:1.2}
+.row small{color:var(--soft)}
+.row .p{font-family:"Archivo Black",sans-serif;color:var(--red);font-size:18px}
+:root[data-theme=dark] .row .p{color:var(--pink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .row .p{color:var(--pink)}}
+.empty{color:var(--soft);margin-top:14px}
+.again{margin-top:20px;width:100%;background:var(--red);color:#fff;border-radius:16px;padding:15px;font-weight:700;min-height:52px}
+</style>
+
+<script>
+{
+const CLUBS=[
+ {n:"Penn Spark",m:"PS",c:"#ff5c8a",d:"Design and build creative apps with a team. The Blue bootcamp teaches beginners first.",h:6,hl:"5–7 hrs/wk",app:true,t:["creative","career"],x:["Beginner friendly"]},
+ {n:"Locust Lappers",m:"LL",c:"#0a7d4f",d:"Easy social runs around campus and the Schuylkill, no pace too slow.",h:2,hl:"2 hrs/wk",app:false,t:["social"],x:["Outdoors"]},
+ {n:"Bean There Coffee Society",m:"BT",c:"#7a4a22",d:"Tour a new Philly café every week and rate the oat milk.",h:2,hl:"1–2 hrs/wk",app:false,t:["social","creative"],x:["Low key"]},
+ {n:"Quaker Consulting Group",m:"QC",c:"#011F5B",d:"Real client projects for local businesses, with case interview prep.",h:9,hl:"8–10 hrs/wk",app:true,t:["career"],x:["Client work"]},
+ {n:"West Philly Tutoring Corps",m:"WT",c:"#2f6fd6",d:"Tutor middle schoolers in math and reading two afternoons a week.",h:4,hl:"3–4 hrs/wk",app:false,t:["service"],x:["Off campus"]},
+ {n:"Night Owl Improv",m:"NO",c:"#5b2bbf",d:"Late-night comedy shows in the Quad. Auditions each semester.",h:5,hl:"4–6 hrs/wk",app:true,t:["creative","social"],x:["Performing"]},
+ {n:"Penn Pickleball",m:"PB",c:"#c98a00",d:"Drop-in games, paddles provided, terrible trash talk encouraged.",h:2,hl:"2–3 hrs/wk",app:false,t:["social"],x:["Drop in"]},
+ {n:"Undergrad Investment Circle",m:"UI",c:"#13424e",d:"Pitch stocks, run a mock portfolio, and hear from alumni.",h:7,hl:"6–8 hrs/wk",app:true,t:["career"],x:["Finance"]},
+ {n:"Garden Plot Collective",m:"GP",c:"#3f8f2e",d:"Grow vegetables for a neighborhood food pantry.",h:2,hl:"2 hrs/wk",app:false,t:["service","social"],x:["Outdoors"]},
+ {n:"Film Bros Anonymous",m:"FB",c:"#222",d:"Watch one movie a week, argue about it, make a short film in spring.",h:3,hl:"2–3 hrs/wk",app:false,t:["creative"],x:["Low key"]},
+ {n:"Hackers for Housing",m:"HH",c:"#990000",d:"Build software for Philly housing nonprofits.",h:5,hl:"4–5 hrs/wk",app:true,t:["service","career"],x:["Coding"]},
+ {n:"Board Game Night",m:"BG",c:"#d4572a",d:"Catan, Codenames, and snacks every Friday in Houston Hall.",h:2,hl:"1–3 hrs/wk",app:false,t:["social"],x:["Drop in"]}
+];
+const QS=[
+ {k:"hours",q:"How much time do you have?",s:"Per week, on top of classes.",o:[["light","1–3 hours","Keep it chill"],["mid","4–7 hours","A real commitment"],["heavy","8+ hours","Make it my thing"]]},
+ {k:"vibe",q:"What are you looking for?",s:"Pick the one that matters most.",o:[["social","Friends","People to hang out with"],["career","Career","Something for the resume"],["creative","Creative","Make stuff"],["service","Service","Help the community"]]},
+ {k:"apply",q:"Okay with applying?",s:"Lots of Penn clubs hold applications or interviews.",o:[["yes","Sure","I'll write the essay"],["no","No thanks","Just let me show up"]]}
+];
+const app=document.getElementById('app'),restart=document.getElementById('restart'),toast=document.getElementById('toast'),note=document.getElementById('note');
+let ans={},deck=[],idx=0,matches=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bucket=h=>h<=3?0:h<=7?1:2;
+function score(c){
+  let s=0;
+  if(c.t[0]===ans.vibe)s+=50;else if(c.t.includes(ans.vibe))s+=38;else s+=12;
+  const d=Math.abs(bucket(c.h)-({light:0,mid:1,heavy:2})[ans.hours]);
+  s+=d===0?30:d===1?16:4;
+  s+=(!c.app||ans.apply==="yes")?19:0;
+  return Math.max(41,Math.min(99,s));
+}
+function quiz(i){
+  restart.hidden=i===0;note.hidden=true;
+  const q=QS[i];
+  app.innerHTML=`<section class="panel"><div class="step">Question ${i+1} of ${QS.length}</div><h2 class="q">${q.q}</h2><p class="sub">${q.s}</p><div class="opts">${q.o.map(o=>`<button class="opt" data-v="${o[0]}"><strong>${o[1]}</strong><span>${o[2]}</span></button>`).join('')}</div><div class="dots">${QS.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div></section>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[q.k]=b.dataset.v;i+1<QS.length?quiz(i+1):startDeck()});
+}
+function cardHTML(c,cls){
+  return `<article class="cardx ${cls}"><div class="hero" style="background:linear-gradient(160deg,${c.c},${c.c}cc 60%,#000a)"><div class="mono">${esc(c.m)}</div><div class="pct">${c.score}% match</div><div class="stamp yes">JOIN</div><div class="stamp no">PASS</div></div><div class="body"><h2>${esc(c.n)}</h2><p class="desc">${esc(c.d)}</p><div class="facts"><span class="fact">${esc(c.hl)}</span><span class="fact ${c.app?'app':'open'}">${c.app?'Application required':'Open to all'}</span>${c.t.concat(c.x).map(t=>`<span class="fact">${esc(t[0].toUpperCase()+t.slice(1))}</span>`).join('')}</div></div></article>`;
+}
+function startDeck(){
+  deck=CLUBS.map(c=>({...c,score:score(c)})).sort((a,b)=>b.score-a.score);
+  idx=0;matches=[];restart.hidden=false;note.hidden=false;
+  app.innerHTML=`<div class="deck" id="deck"></div><div class="actions"><button class="act no" id="no" aria-label="Pass">✕</button><button class="act yes" id="yes" aria-label="Join">♥</button></div><div class="count" id="count"></div>`;
+  document.getElementById('no').onclick=()=>fling(-1);
+  document.getElementById('yes').onclick=()=>fling(1);
+  renderDeck();
+}
+let busy=false;
+function renderDeck(){
+  const el=document.getElementById('deck');if(!el)return;
+  if(idx>=deck.length){results();return}
+  el.innerHTML=(deck[idx+1]?cardHTML(deck[idx+1],'back'):'')+cardHTML(deck[idx],'front');
+  document.getElementById('count').textContent=`${deck.length-idx} clubs left · ${matches.length} matched`;
+  drag(el.querySelector('.front'));
+}
+function drag(card){
+  let sx=0,dx=0,on=false;const yes=card.querySelector('.stamp.yes'),no=card.querySelector('.stamp.no');
+  card.addEventListener('pointerdown',e=>{if(busy)return;on=true;sx=e.clientX;dx=0;card.setPointerCapture(e.pointerId);card.style.transition='none'});
+  card.addEventListener('pointermove',e=>{if(!on)return;dx=e.clientX-sx;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;yes.style.opacity=Math.max(0,dx/100);no.style.opacity=Math.max(0,-dx/100)});
+  const end=()=>{if(!on)return;on=false;if(Math.abs(dx)>100)fling(Math.sign(dx));else{card.style.transition='transform .25s';card.style.transform='';yes.style.opacity=0;no.style.opacity=0}};
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+}
+function fling(dir){
+  const card=document.querySelector('.cardx.front');if(!card||busy)return;busy=true;
+  card.querySelector(dir>0?'.stamp.yes':'.stamp.no').style.opacity=1;
+  card.style.transition='transform .35s ease-in';
+  card.style.transform=`translateX(${dir*560}px) rotate(${dir*24}deg)`;
+  if(dir>0){matches.push(deck[idx]);toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),650)}
+  setTimeout(()=>{idx++;busy=false;renderDeck()},340);
+}
+function results(){
+  note.hidden=true;
+  const m=matches.slice().sort((a,b)=>b.score-a.score);
+  app.innerHTML=`<section class="panel res"><h1>${m.length?`You matched with ${m.length} club${m.length>1?'s':''}`:'No matches yet'}</h1><p class="sub">${m.length?'Sorted by how well they fit your answers.':'Picky. Try again and swipe right on a few.'}</p><div class="list">${m.map(c=>`<div class="row"><div class="badge" style="background:${c.c}">${esc(c.m)}</div><div><b>${esc(c.n)}</b><small>${esc(c.hl)} · ${c.app?'Application required':'Open to all'}</small></div><div class="p">${c.score}%</div></div>`).join('')}</div><button class="again" id="again">Swipe again</button></section>`;
+  document.getElementById('again').onclick=()=>{ans={};quiz(0)};
+}
+restart.onclick=()=>{ans={};quiz(0)};
+document.addEventListener('keydown',e=>{if(!document.getElementById('deck'))return;if(e.key==='ArrowRight')fling(1);if(e.key==='ArrowLeft')fling(-1)});
+quiz(0);
+}
+</script>
+</body>
+</html>
