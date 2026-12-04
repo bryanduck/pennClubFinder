@@ -1,13 +1,14 @@
-// Quiz copy from reference/demo.html.
+// Quiz copy. Penn Clubs has no hours data, so the first question asks
+// about club size instead.
 export const QUESTIONS = [
   {
-    key: 'hours',
-    question: 'How much time do you have?',
-    subtitle: 'Per week, on top of classes.',
+    key: 'size',
+    question: 'How big a club?',
+    subtitle: 'Think about the kind of crowd you want.',
     options: [
-      { value: 'light', label: '1–3 hours', hint: 'Keep it chill' },
-      { value: 'mid', label: '4–7 hours', hint: 'A real commitment' },
-      { value: 'heavy', label: '8+ hours', hint: 'Make it my thing' },
+      { value: 'small', label: 'Small', hint: 'Under 20 people, everyone knows you' },
+      { value: 'mid', label: 'Medium', hint: '20–100 people, room to find your crew' },
+      { value: 'big', label: 'Big', hint: '100+ people, always something going on' },
     ],
   },
   {
@@ -19,6 +20,7 @@ export const QUESTIONS = [
       { value: 'career', label: 'Career', hint: 'Something for the resume' },
       { value: 'creative', label: 'Creative', hint: 'Make stuff' },
       { value: 'service', label: 'Service', hint: 'Help the community' },
+      { value: 'culture', label: 'Culture', hint: 'Identity, heritage or faith' },
     ],
   },
   {

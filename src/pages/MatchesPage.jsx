@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router'
+import ClubBadge from '../components/ClubBadge.jsx'
 import { CLUBS } from '../data/clubs.js'
 import { scoreClub } from '../lib/match.js'
 import './MatchesPage.css'
@@ -19,9 +20,12 @@ export default function MatchesPage({ answers, matches, onResetDeck }) {
     return (
       <section className="panel matches">
         <h1>No matches yet</h1>
-        <p className="matches__sub">Picky. Head back to the deck and swipe right on a few.</p>
+        <p className="matches__sub">Picky. Swipe right on a few, or save clubs while you browse.</p>
         <Link className="matches__btn" to="/swipe">
           Back to swiping
+        </Link>
+        <Link className="matches__btn matches__btn--ghost" to="/browse">
+          Browse all clubs
         </Link>
       </section>
     )
@@ -37,13 +41,11 @@ export default function MatchesPage({ answers, matches, onResetDeck }) {
         {list.map((c) => (
           <li key={c.id}>
             <Link className="matches__row" to={`/club/${c.id}`}>
-              <span className="matches__badge" style={{ background: c.color }} aria-hidden="true">
-                {c.initials}
-              </span>
+              <ClubBadge club={c} />
               <span>
                 <b>{c.name}</b>
                 <small>
-                  {c.hoursLabel} · {c.applicationRequired ? 'Application required' : 'Open to all'}
+                  {c.sizeLabel} · {c.applicationRequired ? c.membership : 'Open to all'}
                 </small>
               </span>
               {c.score != null && <span className="matches__pct">{c.score}%</span>}

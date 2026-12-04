@@ -14,6 +14,9 @@ export default function NavBar({ matchCount, onStartOver }) {
         <NavLink to="/swipe" className="nav__link">
           Swipe
         </NavLink>
+        <NavLink to="/browse" className="nav__link">
+          Browse
+        </NavLink>
         <NavLink to="/matches" className="nav__link">
           Matches
           <span className="nav__badge" aria-label={`${matchCount} matches`}>

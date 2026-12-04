@@ -29,10 +29,11 @@ function remove(key) {
   }
 }
 
-// Answers: { hours, vibe, apply } or null.
+// Answers: { size, vibe, apply } or null.
 export function loadAnswers() {
   const answers = read(ANSWERS_KEY, null)
-  return answers && typeof answers === 'object' ? answers : null
+  // Answers from the old hours-based quiz don't fit the current one.
+  return answers && answers.size && answers.vibe && answers.apply ? answers : null
 }
 
 export function saveAnswers(answers) {

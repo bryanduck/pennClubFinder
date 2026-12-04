@@ -4,6 +4,8 @@ import QuizPage from './pages/QuizPage.jsx'
 import SwipePage from './pages/SwipePage.jsx'
 import MatchesPage from './pages/MatchesPage.jsx'
 import ClubPage from './pages/ClubPage.jsx'
+import BrowsePage from './pages/BrowsePage.jsx'
+import { getClub } from './data/clubs.js'
 import NavBar from './components/NavBar.jsx'
 import MatchToast from './components/MatchToast.jsx'
 import {
@@ -19,8 +21,9 @@ import {
 export default function App() {
   const navigate = useNavigate()
   const [answers, setAnswers] = useState(loadAnswers)
-  const [matches, setMatches] = useState(loadMatches)
-  const [seen, setSeen] = useState(loadSeen)
+  // Drop ids of clubs that no longer exist (e.g. the old sample clubs).
+  const [matches, setMatches] = useState(() => loadMatches().filter(getClub))
+  const [seen, setSeen] = useState(() => loadSeen().filter(getClub))
   const [toast, setToast] = useState(false)
   const [quizKey, setQuizKey] = useState(0)
   const toastTimer = useRef(null)
@@ -97,6 +100,7 @@ export default function App() {
             path="/matches"
             element={<MatchesPage answers={answers} matches={matches} onResetDeck={resetDeck} />}
           />
+          <Route path="/browse" element={<BrowsePage matches={matches} />} />
           <Route
             path="/club/:id"
             element={<ClubPage answers={answers} matches={matches} onToggleMatch={toggleMatch} />}

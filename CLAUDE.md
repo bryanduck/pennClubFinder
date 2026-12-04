@@ -2,7 +2,7 @@
 
 ClubSwipe is a Tinder-style club matcher for University of Pennsylvania students. A student answers a 3-question quiz, swipes through club cards ranked by how well they fit, and ends with a list of matches. It is a Penn Spark Blue pitch project, so the goal is a polished, demo-ready frontend, not a production system.
 
-A working single-file prototype lives at `reference/demo.html`. Treat it as the source of truth for look, copy, club data and matching logic. Rebuild it in React; do not edit or delete it.
+A working single-file prototype lives at `reference/demo.html`; it is the source of truth for look and copy. Club data now comes from real Penn Clubs data in `reference/pennclubs.json` (field guide in `reference/pennclubs.md`). Do not edit or delete anything in `reference/`.
 
 ## Stack and commands
 
@@ -19,7 +19,7 @@ A working single-file prototype lives at `reference/demo.html`. Treat it as the 
 - Keep components small and in `src/components/`. Keep pages in `src/pages/`.
 - Do not add dependencies beyond `react-router` unless a phase says so.
 - Wrap every `localStorage` read and write in try/catch; the app must work if storage is unavailable.
-- Mark Penn Spark as the only real club. Every other club is sample data, and the UI must say so in one small line on the swipe page.
+- All clubs are real Penn Clubs data. Show a small "Data from Penn Clubs" credit on the swipe, browse and club pages, and link each club page to its Penn Clubs `url`.
 
 ## Target file structure
 
@@ -46,34 +46,20 @@ src/
 
 ## Data model
 
-Each club in `src/data/clubs.js`:
+`src/data/clubs.js` imports `reference/pennclubs.json` and maps each club to: `id`, `name`, `description` (Penn Clubs subtitle), `tags`, `membership`, `applicationRequired`, `recruitingCycle`, `size` ("1-20" | "21-50" | "51-100" | "101+"), `sizeLabel`, `acceptingMembers`, `isWharton`, `founded`, `favoriteCount`, `imageUrl` (may be null; fall back to `initials` on `color`), `url`, and `group`.
 
-```js
-{
-  id: "penn-spark",          // url-safe, unique
-  name: "Penn Spark",
-  initials: "PS",
-  color: "#ff5c8a",
-  description: "Design and build creative apps with a team...",
-  hoursPerWeek: 6,           // number, used for matching
-  hoursLabel: "5–7 hrs/wk",  // shown on the card
-  applicationRequired: true,
-  tags: ["creative", "career"],   // first tag is the primary vibe
-  extras: ["Beginner friendly"],
-  real: true                 // false for sample clubs
-}
-```
+`src/data/groups.js` defines the browse groups and `assignGroup`, which puts every club in exactly one group (hard rules first, then weighted tag overlap).
 
-Quiz answers: `{ hours: "light" | "mid" | "heavy", vibe: "social" | "career" | "creative" | "service", apply: "yes" | "no" }`.
+Quiz answers: `{ size: "small" | "mid" | "big", vibe: "social" | "career" | "creative" | "service" | "culture", apply: "yes" | "no" }`. Penn Clubs has no hours data, so size replaced the demo's hours question.
 
-## Matching logic (from the reference)
+## Matching logic
 
-Score out of 99, floor of 41:
-- Vibe: +50 if the club's first tag equals the chosen vibe, +38 if any tag matches, otherwise +12
-- Hours: bucket club hours (≤3 light, ≤7 mid, else heavy). Same bucket +30, one apart +16, two apart +4
+Score out of 99, floor of 41 (`src/lib/match.js`):
+- Vibe: Penn Clubs tags map to vibes via a lookup table. +50 if the chosen vibe is the club's strongest vibe, +38 if any tag matches it, otherwise +12
+- Size: bucket club size (1-20 small, 21-100 mid, 101+ big). Same bucket +30, one apart +16, two apart +4
 - Application: +19 if the club is open, or if the student is willing to apply; otherwise +0
 
-Sort the deck by score, highest first.
+Sort by score, then clubs accepting members, then `favoriteCount`.
 
 ## Phases
 
@@ -129,4 +115,4 @@ Done when: the app looks finished on a phone and a laptop, and lint and build pa
 
 ## Out of scope for now (spring roadmap)
 
-Real club data from Penn Clubs, PennKey login, a backend for saved matches across devices, club-side profiles, and analytics. Do not start any of these.
+Live sync with the Penn Clubs API, PennKey login, a backend for saved matches across devices, club-side profiles, and analytics. Do not start any of these.

@@ -6,16 +6,52 @@
   text-decoration: none;
 }
 
-.club-page__back--light {
-  color: #fff;
+.club-page__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   margin-bottom: 8px;
 }
 
-.club-page__note {
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 13px;
+.club-page__back--light {
+  color: #fff;
+}
+
+.club-page__group {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.club-page__facts {
+  color: #fff;
+  font-size: 14px;
   text-align: center;
   margin: 12px 0 0;
+}
+
+.club-page__external {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  margin-top: 10px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.club-page__external:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .club-page__toggle {
