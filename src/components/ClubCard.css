@@ -9,7 +9,7 @@
 }
 
 .club-card__hero {
-  height: 180px;
+  height: 160px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -105,15 +105,6 @@
 .club-card__desc {
   margin: 0;
   color: var(--soft);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
-}
-
-.club-card--full .club-card__desc {
-  display: block;
 }
 
 .club-card__facts {

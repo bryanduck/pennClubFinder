@@ -1,12 +1,12 @@
+/* Both cards share one grid cell, so the deck is as tall as the longer of
+   the two and every description fits without clipping. */
 .swipe-deck__stack {
-  position: relative;
-  height: min(480px, 60vh);
-  min-height: 420px;
+  display: grid;
+  min-height: min(460px, 62vh);
 }
 
 .swipe-deck__card {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   touch-action: none;
   user-select: none;
   cursor: grab;
