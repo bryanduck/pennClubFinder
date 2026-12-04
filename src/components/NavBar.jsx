@@ -1,12 +1,27 @@
+import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import './NavBar.css'
 
+// Drop the Penn logo at public/penn-logo.svg; until then it stays hidden.
+const PENN_LOGO = '/penn-logo.svg'
+
 export default function NavBar({ matchCount, onStartOver }) {
+  const [logoMissing, setLogoMissing] = useState(false)
+
   return (
     <header className="nav">
       <div className="nav__inner">
         <Link className="nav__logo" to="/" aria-label="ClubSwipe home">
-          <span className="nav__dot" aria-hidden="true" />
+          {logoMissing ? (
+            <span className="nav__dot" aria-hidden="true" />
+          ) : (
+            <img
+              className="nav__penn"
+              src={PENN_LOGO}
+              alt=""
+              onError={() => setLogoMissing(true)}
+            />
+          )}
           ClubSwipe
         </Link>
         <nav className="nav__links" aria-label="Main">

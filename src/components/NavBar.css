@@ -31,6 +31,12 @@
   text-decoration: none;
 }
 
+.nav__penn {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
 .nav__dot {
   width: 10px;
   height: 10px;
