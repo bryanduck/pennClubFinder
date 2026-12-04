@@ -13,13 +13,6 @@
   flex-shrink: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  .club-badge {
-    color: color-mix(in srgb, var(--club) 45%, #fff);
-    background: color-mix(in srgb, var(--club) 25%, var(--card));
-  }
-}
-
 .club-badge--img {
   background: #fff;
   border: 1px solid var(--line);

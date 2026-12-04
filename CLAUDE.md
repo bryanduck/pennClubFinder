@@ -67,7 +67,7 @@ Sort by score, then clubs accepting members, then `favoriteCount`.
 - Install `react-router`. Set up routes `/`, `/swipe`, `/matches`, `/club/:id` in `App.jsx`
 - Move club data into `src/data/clubs.js` and scoring into `src/lib/match.js`
 - Add `src/lib/storage.js` with `loadAnswers`, `saveAnswers`, `loadMatches`, `saveMatches`, `resetAll`
-- Global styles in `index.css`: minimal look, with a white background (`#ffffff` light, `#0b0b0c` dark), Penn red `#990000` as the single accent, hairline borders instead of heavy shadows, DM Sans only, and light and dark mode via `prefers-color-scheme`. Shared `.btn--primary` / `.btn--ghost` button styles
+- Global styles in `index.css`: minimal look, with a white background (`#ffffff`), Penn red `#990000` as the single accent, hairline borders instead of heavy shadows, DM Sans only, light mode only (no dark theme). Shared `.btn--primary` / `.btn--ghost` button styles
 - Remove the Vite starter content and assets that are no longer used
 
 Done when: every route renders a placeholder heading, and lint and build pass.

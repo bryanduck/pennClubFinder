@@ -24,16 +24,6 @@
   color: var(--club);
 }
 
-@media (prefers-color-scheme: dark) {
-  .club-card__hero {
-    background: color-mix(in srgb, var(--club) 22%, var(--card));
-  }
-
-  .club-card__mono {
-    color: color-mix(in srgb, var(--club) 45%, #fff);
-  }
-}
-
 .club-card__logo {
   width: 96px;
   height: 96px;
