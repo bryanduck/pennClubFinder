@@ -1,27 +1,28 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import ClubBadge from '../components/ClubBadge.jsx'
 import GroupTabs from '../components/GroupTabs.jsx'
-import { CLUBS } from '../data/clubs.js'
 import { getGroup, GROUPS } from '../data/groups.js'
 import { matchesQuery } from '../lib/search.js'
 import './BrowsePage.css'
 
-const COUNTS = { all: CLUBS.length }
-for (const g of GROUPS) COUNTS[g.id] = CLUBS.filter((c) => c.group === g.id).length
-
-const BY_NAME = [...CLUBS].sort((a, b) => a.name.localeCompare(b.name))
-
-export default function BrowsePage({ matches }) {
+export default function BrowsePage({ clubs, matches }) {
   const [params] = useSearchParams()
   const group = getGroup(params.get('group'))
   const [query, setQuery] = useState('')
 
-  const list = BY_NAME.filter((c) => (!group || c.group === group.id) && matchesQuery(c, query))
+  const counts = useMemo(() => {
+    const c = { all: clubs.length }
+    for (const g of GROUPS) c[g.id] = clubs.filter((club) => club.group === g.id).length
+    return c
+  }, [clubs])
+  const byName = useMemo(() => [...clubs].sort((a, b) => a.name.localeCompare(b.name)), [clubs])
+
+  const list = byName.filter((c) => (!group || c.group === group.id) && matchesQuery(c, query))
 
   return (
     <div className="browse">
-      <GroupTabs active={group?.id} counts={COUNTS} />
+      <GroupTabs active={group?.id} counts={counts} />
       <section className="panel browse__panel">
         <div className="browse__head">
           <h1>{group ? group.label : 'All clubs'}</h1>

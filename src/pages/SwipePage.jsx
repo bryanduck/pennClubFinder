@@ -1,20 +1,18 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import GroupTabs from '../components/GroupTabs.jsx'
 import SwipeDeck from '../components/SwipeDeck.jsx'
-import { CLUBS } from '../data/clubs.js'
 import { getGroup, GROUPS } from '../data/groups.js'
-import { rankClubs } from '../lib/match.js'
 import { matchesQuery } from '../lib/search.js'
 import './SwipePage.css'
 
-export default function SwipePage({ answers, matches, seen, onSwipe }) {
+export default function SwipePage({ answers, ranked, matches, seen, onSwipe }) {
   const [params] = useSearchParams()
   const group = getGroup(params.get('group'))
-  const ranked = useMemo(() => (answers ? rankClubs(CLUBS, answers) : []), [answers])
   const [query, setQuery] = useState('')
 
   if (!answers) return <Navigate to="/" replace />
+  if (!ranked) return null
 
   const unseen = ranked.filter((c) => !seen.includes(c.id))
   if (unseen.length === 0) return <Navigate to="/matches" replace />

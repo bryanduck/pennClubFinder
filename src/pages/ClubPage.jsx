@@ -1,8 +1,6 @@
 import { Link, useParams } from 'react-router'
 import ClubCard from '../components/ClubCard.jsx'
-import { getClub } from '../data/clubs.js'
 import { getGroup } from '../data/groups.js'
-import { scoreClub } from '../lib/match.js'
 import './ClubPage.css'
 
 const RECRUITING = {
@@ -12,9 +10,9 @@ const RECRUITING = {
   Open: 'Recruits year-round',
 }
 
-export default function ClubPage({ answers, matches, onToggleMatch }) {
+export default function ClubPage({ clubById, scores, matches, onToggleMatch }) {
   const { id } = useParams()
-  const club = getClub(id)
+  const club = clubById.get(id)
 
   if (!club) {
     return (
@@ -29,7 +27,7 @@ export default function ClubPage({ answers, matches, onToggleMatch }) {
   }
 
   const saved = matches.includes(club.id)
-  const score = answers ? scoreClub(club, answers) : null
+  const score = scores?.get(club.id) ?? null
   const group = getGroup(club.group)
   const facts = [
     RECRUITING[club.recruitingCycle],

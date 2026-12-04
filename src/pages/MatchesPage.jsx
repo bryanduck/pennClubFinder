@@ -1,14 +1,14 @@
 import { Link, useNavigate } from 'react-router'
 import ClubBadge from '../components/ClubBadge.jsx'
-import { CLUBS } from '../data/clubs.js'
-import { scoreClub } from '../lib/match.js'
 import './MatchesPage.css'
 
-export default function MatchesPage({ answers, matches, onResetDeck }) {
+export default function MatchesPage({ clubById, scores, matches, onResetDeck }) {
   const navigate = useNavigate()
 
-  const list = CLUBS.filter((c) => matches.includes(c.id))
-    .map((c) => ({ ...c, score: answers ? scoreClub(c, answers) : null }))
+  const list = matches
+    .map((id) => clubById.get(id))
+    .filter(Boolean)
+    .map((c) => ({ ...c, score: scores?.get(c.id) ?? null }))
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
 
   function swipeAgain() {

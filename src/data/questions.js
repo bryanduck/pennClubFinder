@@ -1,5 +1,5 @@
 // Quiz copy. Every question maps to a field in the Penn Clubs data;
-// see src/lib/match.js for how each answer is scored.
+// the Python API scores them (backend/matching.py).
 import { GROUPS } from './groups.js'
 
 export const QUESTIONS = [

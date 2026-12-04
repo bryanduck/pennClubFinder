@@ -6,18 +6,19 @@ A working single-file prototype lives at `reference/demo.html`; it is the source
 
 ## Stack and commands
 
-- Vite + React (JavaScript, not TypeScript), already scaffolded in this folder
+- Frontend: Vite + React (JavaScript, not TypeScript)
 - Routing: `react-router` (v7, import from `"react-router"`)
 - Styling: plain CSS files per component, no UI library, no Tailwind
-- No backend, no database, no login. All data is hard-coded; user state lives in `localStorage`
-- `npm run dev` starts the dev server, `npm run build` must pass, `npm run lint` must pass
+- Backend: Python FastAPI in `backend/` (Python 3.9 compatible, so no `X | None` syntax). It owns the club data, grouping and match scoring; the frontend fetches `GET /api/clubs` and `POST /api/match` via `src/lib/api.js`. No database, no login; user state (answers, matches, seen) lives in `localStorage`
+- First-time setup: `npm install` and `npm run setup:api` (creates `.venv`, installs `requirements.txt`)
+- `npm run dev:api` starts the API on :8000 (docs at `/api/docs`), `npm run dev` starts Vite on :5173 and proxies `/api` to it, `npm run dev:all` runs both. `npm run build` and `npm run lint` must pass
 
 ## Rules for working in this repo
 
 - Work through the phases below in order. Finish and verify one phase before starting the next.
 - After each phase: run `npm run lint` and `npm run build`, fix every error, then commit with a message like `Phase 2: swipe deck`. Do not push; the user pushes.
 - Keep components small and in `src/components/`. Keep pages in `src/pages/`.
-- Do not add dependencies beyond `react-router` unless a phase says so.
+- Do not add dependencies beyond `react-router` (frontend) and `fastapi`/`uvicorn` (backend) unless asked.
 - Wrap every `localStorage` read and write in try/catch; the app must work if storage is unavailable.
 - All clubs are real Penn Clubs data. Show a small "Data from Penn Clubs" credit on the swipe, browse and club pages, and link each club page to its Penn Clubs `url`.
 
@@ -47,15 +48,15 @@ src/
 
 ## Data model
 
-`src/data/clubs.js` imports `reference/pennclubs.json` and maps each club to: `id`, `name`, `description` (Penn Clubs subtitle), `tags`, `membership`, `applicationRequired`, `recruitingCycle`, `size` ("1-20" | "21-50" | "51-100" | "101+"), `sizeLabel`, `acceptingMembers`, `isWharton`, `founded`, `favoriteCount`, `imageUrl` (may be null; fall back to `initials` on `color`), `url`, and `group`.
+`backend/clubs.py` loads `reference/pennclubs.json` and maps each club to: `id`, `name`, `description` (Penn Clubs subtitle), `tags`, `membership`, `applicationRequired`, `recruitingCycle`, `size` ("1-20" | "21-50" | "51-100" | "101+"), `sizeLabel`, `acceptingMembers`, `isWharton`, `founded`, `favoriteCount`, `imageUrl` (may be null; fall back to `initials` on `color`), `url`, `group`, and `popularity` (favoriteCount percentile, 0–1).
 
-`src/data/groups.js` defines the browse groups and `assignGroup`, which puts every club in exactly one group (hard rules first, then weighted tag overlap).
+`backend/groups.py` has `assign_group`, which puts every club in exactly one group (hard rules first, then weighted tag overlap). `src/data/groups.js` holds only the group ids and labels for the UI; the ids must match `GROUP_IDS` in Python.
 
 Quiz answers (7 questions, `src/data/questions.js`): `{ school: "college" | "wharton" | "engineering" | "nursing", interests: [group ids, 1–3], vibe: "social" | "career" | "creative" | "service" | "culture", size: "small" | "mid" | "big", apply: "open" | "apply" | "any", timing: "now" | "spring" | "fall" | "any", popularity: "popular" | "hidden" | "either" }`. Saved answers missing any of these are ignored, so the quiz shows again.
 
 ## Matching logic
 
-`src/lib/match.js` awards points per answer (120 max) and scales the total to a 41–99% match:
+`backend/matching.py` awards points per answer (120 max) and scales the total to a 41–99% match:
 - Interests (35): club is in a chosen group 35; its tags overlap a chosen group 18
 - Vibe (25): chosen vibe is the club's strongest vibe 25; any tag matches 18; else 5
 - Size (15): same bucket 15, one apart 8, two apart 2 (1-20 small, 21-100 mid, 101+ big)
@@ -120,4 +121,4 @@ Done when: the app looks finished on a phone and a laptop, and lint and build pa
 
 ## Out of scope for now (spring roadmap)
 
-Live sync with the Penn Clubs API, PennKey login, a backend for saved matches across devices, club-side profiles, and analytics. Do not start any of these.
+Live sync with the Penn Clubs API, PennKey login, a database for saved matches across devices, club-side profiles, and analytics. Do not start any of these.
