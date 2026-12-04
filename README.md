@@ -1,16 +1,16 @@
-# React + Vite
+# ClubSwipe
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ClubSwipe is a Tinder-style club matcher for University of Pennsylvania students, built as a Penn Spark Blue pitch project. Students answer a three-question quiz about time, vibe and whether they're willing to apply, then swipe through club cards ranked by how well each club fits. Right-swipes become matches, which they can review, open and edit. Everything runs in the browser: there's no backend or login, and progress is saved in `localStorage`.
 
-Currently, two official plugins are available:
+> **Note:** Penn Spark is the only real club. Every other club in the app is sample data for the demo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it locally
 
-## React Compiler
+```bash
+npm install
+npm run dev      # start the dev server at http://localhost:5173
+npm run build    # production build into dist/
+npm run lint     # ESLint
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Built with Vite, React and React Router. The original single-file prototype lives in `reference/demo.html`.
