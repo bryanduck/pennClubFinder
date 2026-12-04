@@ -1,12 +1,17 @@
 .quiz-continue {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
   min-height: 52px;
-  margin-bottom: 14px;
-  border-radius: 16px;
-  background: var(--pink);
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  margin-bottom: 24px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.quiz-continue:hover {
+  opacity: 0.88;
 }

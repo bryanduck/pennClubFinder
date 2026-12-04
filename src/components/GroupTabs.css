@@ -1,12 +1,16 @@
 .group-tabs {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   overflow-x: auto;
-  padding: 4px 2px 10px;
-  margin: 0 -16px 8px;
-  padding-inline: 16px;
-  scrollbar-width: thin;
+  margin: 0 -20px 16px;
+  padding: 2px 20px 6px;
+  scrollbar-width: none;
   scroll-snap-type: x proximity;
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+
+.group-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .group-tabs__tab {
@@ -17,26 +21,29 @@
   min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  font-weight: 700;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 500;
   font-size: 14px;
   text-decoration: none;
   white-space: nowrap;
   scroll-snap-align: start;
+  transition: border-color 0.15s;
 }
 
 .group-tabs__tab:hover {
-  background: rgba(255, 255, 255, 0.24);
+  border-color: var(--soft);
 }
 
 .group-tabs__tab--active,
 .group-tabs__tab--active:hover {
-  background: #fff;
-  color: var(--red);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 .group-tabs__count {
   font-size: 12px;
-  opacity: 0.7;
+  opacity: 0.55;
 }

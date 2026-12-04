@@ -21,7 +21,7 @@ export default function ClubCard({
   const extraTags = club.tags.length - tags.length
 
   const heroStyle = {
-    background: `linear-gradient(160deg, ${club.color}, ${club.color}cc 60%, #000a)`,
+    '--club': club.color,
   }
 
   return (

@@ -29,7 +29,7 @@ export default function SwipePage({ answers, matches, seen, onSwipe }) {
         <section className="panel swipe-page__done">
           <h2>That's every {group.label} club</h2>
           <p>Pick another group above, or see who you matched with.</p>
-          <Link className="swipe-page__btn" to="/matches">
+          <Link className="btn btn--primary swipe-page__btn" to="/matches">
             See matches
           </Link>
         </section>

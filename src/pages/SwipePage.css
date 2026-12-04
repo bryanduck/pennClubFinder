@@ -1,14 +1,19 @@
 .swipe-page__count {
-  color: #fff;
+  color: var(--soft);
   text-align: center;
-  margin: 14px 0 0;
-  font-size: 14px;
-  opacity: 0.9;
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.swipe-page__done {
+  padding: 40px 0;
+  text-align: center;
 }
 
 .swipe-page__done h2 {
-  font-size: 26px;
-  margin-bottom: 8px;
+  font-size: 24px;
+  margin-bottom: 6px;
 }
 
 .swipe-page__done p {
@@ -17,13 +22,5 @@
 }
 
 .swipe-page__btn {
-  display: grid;
-  place-items: center;
-  margin-top: 18px;
-  min-height: 52px;
-  border-radius: 16px;
-  background: var(--red);
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
+  margin-top: 20px;
 }

@@ -1,6 +1,6 @@
 .swipe-deck__stack {
   position: relative;
-  height: min(500px, 62vh);
+  height: min(480px, 60vh);
   min-height: 420px;
 }
 
@@ -18,27 +18,31 @@
 }
 
 .swipe-deck__card--back {
-  transform: scale(0.95) translateY(14px);
-  filter: brightness(0.92);
+  transform: scale(0.96) translateY(10px);
+  opacity: 0.6;
   pointer-events: none;
 }
 
 .swipe-deck__actions {
   display: flex;
   justify-content: center;
-  gap: 22px;
-  margin-top: 20px;
+  gap: 16px;
+  margin-top: 24px;
 }
 
 .swipe-deck__btn {
-  width: 68px;
-  height: 68px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: var(--card);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-  font-family: var(--font-head);
-  font-size: 26px;
-  transition: transform 0.12s;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: 22px;
+  transition: transform 0.12s, border-color 0.15s;
+}
+
+.swipe-deck__btn:hover {
+  border-color: var(--soft);
 }
 
 .swipe-deck__btn:active {
@@ -50,5 +54,5 @@
 }
 
 .swipe-deck__btn--yes {
-  color: var(--pink);
+  color: var(--heart);
 }

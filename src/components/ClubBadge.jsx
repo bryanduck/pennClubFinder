@@ -10,7 +10,7 @@ export default function ClubBadge({ club }) {
   return (
     <span
       className={`club-badge${showImage ? ' club-badge--img' : ''}`}
-      style={showImage ? undefined : { background: club.color }}
+      style={{ '--club': club.color }}
       aria-hidden="true"
     >
       {showImage ? (

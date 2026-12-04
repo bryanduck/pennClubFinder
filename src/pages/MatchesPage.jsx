@@ -21,10 +21,10 @@ export default function MatchesPage({ answers, matches, onResetDeck }) {
       <section className="panel matches">
         <h1>No matches yet</h1>
         <p className="matches__sub">Picky. Swipe right on a few, or save clubs while you browse.</p>
-        <Link className="matches__btn" to="/swipe">
+        <Link className="btn btn--primary matches__btn" to="/swipe">
           Back to swiping
         </Link>
-        <Link className="matches__btn matches__btn--ghost" to="/browse">
+        <Link className="btn btn--ghost matches__btn" to="/browse">
           Browse all clubs
         </Link>
       </section>
@@ -53,7 +53,7 @@ export default function MatchesPage({ answers, matches, onResetDeck }) {
           </li>
         ))}
       </ul>
-      <button type="button" className="matches__btn" onClick={swipeAgain}>
+      <button type="button" className="btn btn--ghost matches__btn" onClick={swipeAgain}>
         Swipe again
       </button>
     </section>

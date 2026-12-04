@@ -40,7 +40,7 @@ export default function ClubPage({ answers, matches, onToggleMatch }) {
   return (
     <div className="club-page">
       <div className="club-page__top">
-        <Link className="club-page__back club-page__back--light" to={saved ? '/matches' : '/browse'}>
+        <Link className="club-page__back" to={saved ? '/matches' : '/browse'}>
           ← {saved ? 'Matches' : 'Browse'}
         </Link>
         <Link className="club-page__group" to={`/browse?group=${group.id}`}>
@@ -51,13 +51,13 @@ export default function ClubPage({ answers, matches, onToggleMatch }) {
       {facts.length > 0 && <p className="club-page__facts">{facts.join(' · ')}</p>}
       <button
         type="button"
-        className={`club-page__toggle${saved ? ' club-page__toggle--saved' : ''}`}
+        className={`btn club-page__toggle ${saved ? 'btn--ghost' : 'btn--primary'}`}
         onClick={() => onToggleMatch(club.id)}
         aria-pressed={saved}
       >
-        {saved ? 'Remove from matches' : '♥ Save to matches'}
+        {saved ? 'Saved ♥ · Remove' : 'Save to matches'}
       </button>
-      <a className="club-page__external" href={club.url} target="_blank" rel="noreferrer">
+      <a className="btn btn--ghost club-page__external" href={club.url} target="_blank" rel="noreferrer">
         View on Penn Clubs ↗
       </a>
       <p className="credit">Data from Penn Clubs and may be out of date.</p>

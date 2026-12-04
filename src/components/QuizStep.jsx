@@ -11,6 +11,11 @@ export default function QuizStep({ question, index, total, onChoose }) {
 
   return (
     <section className="panel quiz-step">
+      <div className="quiz-step__dots" aria-hidden="true">
+        {Array.from({ length: total }, (_, j) => (
+          <i key={j} className={j <= index ? 'on' : ''} />
+        ))}
+      </div>
       <div className="quiz-step__count">
         Question {index + 1} of {total}
       </div>
@@ -29,11 +34,6 @@ export default function QuizStep({ question, index, total, onChoose }) {
             <strong>{opt.label}</strong>
             <span>{opt.hint}</span>
           </button>
-        ))}
-      </div>
-      <div className="quiz-step__dots" aria-hidden="true">
-        {Array.from({ length: total }, (_, j) => (
-          <i key={j} className={j <= index ? 'on' : ''} />
         ))}
       </div>
     </section>
