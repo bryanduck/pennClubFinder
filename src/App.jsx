@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Routes, Route } from 'react-router'
+import { Routes, Route, useNavigate } from 'react-router'
 import QuizPage from './pages/QuizPage.jsx'
 import SwipePage from './pages/SwipePage.jsx'
 import MatchesPage from './pages/MatchesPage.jsx'
 import ClubPage from './pages/ClubPage.jsx'
+import NavBar from './components/NavBar.jsx'
 import MatchToast from './components/MatchToast.jsx'
 import {
   loadAnswers,
@@ -12,13 +13,16 @@ import {
   saveMatches,
   loadSeen,
   saveSeen,
+  resetAll,
 } from './lib/storage.js'
 
 export default function App() {
+  const navigate = useNavigate()
   const [answers, setAnswers] = useState(loadAnswers)
   const [matches, setMatches] = useState(loadMatches)
   const [seen, setSeen] = useState(loadSeen)
   const [toast, setToast] = useState(false)
+  const [quizKey, setQuizKey] = useState(0)
   const toastTimer = useRef(null)
 
   useEffect(() => () => clearTimeout(toastTimer.current), [])
@@ -67,27 +71,39 @@ export default function App() {
     updateSeen([])
   }
 
+  function startOver() {
+    resetAll()
+    setAnswers(null)
+    setMatches([])
+    setSeen([])
+    setQuizKey((k) => k + 1)
+    navigate('/')
+  }
+
   return (
-    <main className="app">
-      <Routes>
-        <Route
-          path="/"
-          element={<QuizPage hasAnswers={Boolean(answers)} onComplete={completeQuiz} />}
-        />
-        <Route
-          path="/swipe"
-          element={<SwipePage answers={answers} matches={matches} seen={seen} onSwipe={swipe} />}
-        />
-        <Route
-          path="/matches"
-          element={<MatchesPage answers={answers} matches={matches} onResetDeck={resetDeck} />}
-        />
-        <Route
-          path="/club/:id"
-          element={<ClubPage answers={answers} matches={matches} onToggleMatch={toggleMatch} />}
-        />
-      </Routes>
-      <MatchToast show={toast} />
-    </main>
+    <>
+      <NavBar matchCount={matches.length} onStartOver={startOver} />
+      <main className="app">
+        <Routes>
+          <Route
+            path="/"
+            element={<QuizPage key={quizKey} hasAnswers={Boolean(answers)} onComplete={completeQuiz} />}
+          />
+          <Route
+            path="/swipe"
+            element={<SwipePage answers={answers} matches={matches} seen={seen} onSwipe={swipe} />}
+          />
+          <Route
+            path="/matches"
+            element={<MatchesPage answers={answers} matches={matches} onResetDeck={resetDeck} />}
+          />
+          <Route
+            path="/club/:id"
+            element={<ClubPage answers={answers} matches={matches} onToggleMatch={toggleMatch} />}
+          />
+        </Routes>
+        <MatchToast show={toast} />
+      </main>
+    </>
   )
 }
